@@ -10,8 +10,7 @@ export function Hero() {
         <p className="text-[15px] font-bold text-accent">San Francisco, CA</p>
         <h1 className="text-[56px] font-bold leading-[1.2] tracking-[-0.02em]">Alex Sanna</h1>
         <p className="text-[21px] leading-[1.65] text-muted">
-          I’m an iOS engineer at AllTrails. Outside of work I enjoy driving my Miata, making
-          espresso, hiking, walking my dogs and working on computers.
+          iOS Engineer at AllTrails, based in the SF Bay Area. In my free time, I love a good espresso, a scenic drive, and adventuring with my pets.  
         </p>
         <p className="text-lg leading-[1.65] text-muted">
           See what I do <Link href="/engineering" className={inline}>during the week</Link> and{" "}
