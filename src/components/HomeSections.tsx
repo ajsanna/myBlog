@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { photoUrl, type Photo, type Post } from "@/lib/api";
+
+const colors = ["bg-[#e3e8dc]", "bg-[#e4eae8]", "bg-[#eeeadf]"];
+const tilts = ["-rotate-2", "rotate-[1.5deg]", "-rotate-1", "rotate-2"];
+const h2 = "text-[34px] font-bold leading-[1.2] tracking-[-0.02em]";
+
+export function DuringTheWeek({ projects, photos }: { projects: Post[]; photos: Photo[] }) {
+  return (
+    <section className="flex min-w-0 flex-col gap-7 rounded-3xl bg-toolbar px-4 py-6 sm:px-8 sm:py-10">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className={`${h2} text-offwhite`}>During the Week</h2>
+          <p className="mt-2 text-[17px] text-[#e3e8dc]">iOS engineering, design and product work.</p>
+        </div>
+        <Link href="/engineering" className="inline-flex min-h-11 items-center font-bold text-offwhite underline focus-visible:outline-offwhite">
+          All work →
+        </Link>
+      </div>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Featured projects"
+        className="flex gap-3.5 overflow-x-auto pb-2 focus-visible:outline-offwhite sm:grid sm:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] sm:gap-5 sm:pb-0"
+      >
+        {projects.map((p, i) => {
+          const cover = photos.find((photo) => photo.post_slug === p.slug);
+          const tags = p.tags.split(",").map((t) => t.trim()).filter(Boolean);
+          return (
+            <article key={p.slug} className="flex w-[260px] shrink-0 flex-col gap-3 rounded-[14px] bg-offwhite p-4 sm:w-auto">
+              {cover ? (
+                <img src={photoUrl(cover.key)} alt={cover.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              ) : (
+                <div className={`flex aspect-[4/3] items-center justify-center p-2 text-center text-[15px] ${colors[i % colors.length]}`}>
+                  {p.title}
+                </div>
+              )}
+              <h3 className="text-[21px] font-bold leading-[1.2] tracking-[-0.02em] text-ink">
+                <Link href={`/posts/${p.slug}`}>{p.title}</Link>
+              </h3>
+              <p className="text-[15px] text-muted">{p.summary}</p>
+              <ul className="flex flex-wrap gap-2">
+                {tags.map((t) => (
+                  <li key={t} className="rounded-full bg-[#e3e8dc] px-3 py-[5px] text-[13px] font-bold">{t}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function FreeTime({ photos, latestTitle }: { photos: Photo[]; latestTitle?: string }) {
+  return (
+    <section className="flex flex-col gap-8">
+      <div>
+        <h2 className={`${h2} text-ink`}>In My Free Time</h2>
+        <p className="mt-2 text-lg text-muted">A few things that fill the weekends.</p>
+      </div>
+      <div className="grid grid-cols-2 items-center gap-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] sm:gap-7">
+        {photos.map((p, i) => (
+          <figure key={p.key} className={`min-w-0 bg-offwhite px-3.5 pt-3.5 pb-2 shadow-[0_8px_24px_rgba(38,51,42,0.15)] ${tilts[i % tilts.length]}`}>
+            <img src={photoUrl(p.key)} alt={p.alt} loading="lazy" className="aspect-[6/5] w-full object-cover" />
+            <figcaption className="pt-2.5 pb-1 text-sm break-words text-muted">{p.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <Link href="/weekends" className="flex flex-wrap justify-between gap-3 rounded-[14px] bg-offwhite px-6 py-[22px]">
+        {latestTitle && (
+          <span>
+            <strong>Latest post</strong> · {latestTitle}
+          </span>
+        )}
+        <strong className="ml-auto">Read the feed →</strong>
+      </Link>
+    </section>
+  );
+}

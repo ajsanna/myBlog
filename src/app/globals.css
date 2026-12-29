@@ -2,13 +2,26 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-cream: #fbf8f3;
-  --color-ink: #46424f;
-  --color-sage: #dcebdd;
-  --color-blush: #f7dfe0;
+  --color-page: #f6f6f1;
+  --color-ink: #27302a;
+  --color-muted: #55604f;
+  --color-accent: #5c6b4f;
+  --color-toolbar: #43564a;
+  --color-offwhite: #fafaf4;
+  --color-underline: #eeeadf;
+  --color-sage: #e5e8de;
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-page);
   color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+header :focus-visible {
+  outline-color: var(--color-offwhite);
 }
