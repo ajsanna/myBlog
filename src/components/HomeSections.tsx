@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { photoUrl, type Photo, type Post } from "@/lib/api";
+import { attachedTo, photoUrl, type Photo, type Post } from "@/lib/api";
 
 const colors = ["bg-[#e3e8dc]", "bg-[#e4eae8]", "bg-[#eeeadf]"];
 const tilts = ["-rotate-2", "rotate-[1.5deg]", "-rotate-1", "rotate-2"];
@@ -24,7 +24,7 @@ export function DuringTheWeek({ projects, photos }: { projects: Post[]; photos: 
         className="flex gap-3.5 overflow-x-auto pb-2 focus-visible:outline-offwhite sm:grid sm:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] sm:gap-5 sm:pb-0"
       >
         {projects.map((p, i) => {
-          const cover = photos.find((photo) => photo.post_slug === p.slug);
+          const cover = attachedTo(photos, p.slug)[0];
           const tags = p.tags.split(",").map((t) => t.trim()).filter(Boolean);
           return (
             <article key={p.slug} className="flex w-[260px] shrink-0 flex-col gap-3 rounded-[14px] bg-offwhite p-4 sm:w-auto">

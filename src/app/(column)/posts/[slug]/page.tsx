@@ -1,6 +1,6 @@
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getJson, photoUrl, type Photo, type Post } from "@/lib/api";
+import { attachedTo, getJson, type Photo, type Post, photoUrl } from "@/lib/api";
 
 export async function generateStaticParams() {
   const posts = await getJson<Post[]>("/posts");
@@ -16,8 +16,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <article className="prose">
         <h1>{post.title}</h1>
         <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>
-        {photos
-          .filter((p) => p.post_slug === post.slug)
+        {attachedTo(photos, post.slug)
           .map((p) => (
             <img
               key={p.key}
