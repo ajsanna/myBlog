@@ -4,17 +4,16 @@ import remarkGfm from "remark-gfm";
 import { getJson, photoUrl, type Photo, type Post } from "@/lib/api";
 
 const day = (s: string) =>
-  new Date(`${s.replace(" ", "T")}Z`).toLocaleDateString("en-US", {
-    dateStyle: "medium",
-    timeZone: "America/Los_Angeles",
-  });
+  new Date(s.length === 10 ? `${s}T12:00:00` : `${s.replace(" ", "T")}Z`).toLocaleDateString(
+    "en-US",
+    { dateStyle: "medium", timeZone: "America/Los_Angeles" },
+  );
 
 export default async function Home() {
-  const list = await getJson<Post[]>("/posts");
-  const posts = await Promise.all(list.map((p) => getJson<Post>(`/posts/${p.slug}`)));
+  const posts = await getJson<Post[]>("/posts");
   const photos = await getJson<Photo[]>("/photos");
   const feed = [
-    ...posts.map((post) => ({ date: post.created_at, post, photo: null })),
+    ...posts.map((post) => ({ date: post.date, post, photo: null })),
     ...photos
       .filter((p) => !p.post_slug)
       .map((photo) => ({ date: photo.created_at, post: null, photo })),
