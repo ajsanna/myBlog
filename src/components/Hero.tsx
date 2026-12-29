@@ -26,7 +26,7 @@ export function Hero() {
           alt="White Miata parked on a rainy mountain highway"
           className="aspect-[6/5] h-auto w-full object-cover"
         />
-        <figcaption className="pt-2.5 pb-1 text-sm text-muted">Hwy 9, in the rain</figcaption>
+        <figcaption className="pt-2.5 pb-1 text-sm text-muted">South Rim Grand Canyon, Arizona</figcaption>
       </figure>
     </section>
   );
