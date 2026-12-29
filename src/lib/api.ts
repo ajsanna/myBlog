@@ -7,3 +7,6 @@ export async function getJson<T>(path: string): Promise<T> {
   if (!res.ok) throw new Error(`API error ${res.status} for ${path}`);
   return res.json();
 }
+
+export type Photo = { key: string; alt: string; created_at: string; post_slug: string | null };
+export const photoUrl = (key: string) => `${API_URL}/photos/${key}`;
