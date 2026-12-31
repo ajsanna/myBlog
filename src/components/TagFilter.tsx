@@ -18,8 +18,14 @@ export function TagFilter({ items }: { items: Item[] }) {
           </button>
         ))}
       </div>
-      <div className="flex flex-col gap-8 sm:gap-6">
-        {items.filter((i) => selected === "All" || i.tags.includes(selected)).map((i) => i.node)}
+      <div className="columns-1 gap-8 md:columns-2 lg:columns-3">
+        {items
+          .filter((i) => selected === "All" || i.tags.includes(selected))
+          .map((i) => (
+            <div key={i.key} className="scrap mb-6 break-inside-avoid pt-3">
+              {i.node}
+            </div>
+          ))}
       </div>
     </div>
   );

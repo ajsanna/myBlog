@@ -25,3 +25,46 @@ body {
 header :focus-visible {
   outline-color: var(--color-offwhite);
 }
+
+body:has(.scrapbook) {
+  background-image: radial-gradient(#d5dacb 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.scrap { position: relative; }
+
+.scrap::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgb(214 190 140 / 0.55);
+  pointer-events: none;
+}
+
+.scrap:nth-child(3n + 2)::before { background: rgb(232 180 184 / 0.55); rotate: 4deg; }
+.scrap:nth-child(3n)::before { background: rgb(160 190 165 / 0.55); rotate: -5deg; }
+
+.scrap > article {
+  border-radius: 6px;
+  background: #fffdf8;
+  box-shadow: 0 6px 18px rgb(38 51 42 / 0.16);
+  rotate: -1deg;
+  transition: rotate 0.2s;
+}
+
+.scrap:nth-child(3n + 2) > article { rotate: 1.2deg; }
+.scrap:nth-child(3n) > article { rotate: -0.5deg; }
+.scrap > article:hover { rotate: 0deg; }
+
+.scrapbook figcaption,
+.scrapbook article > p:first-child {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.35rem;
+  opacity: 1;
+}
