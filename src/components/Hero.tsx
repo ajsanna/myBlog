@@ -7,15 +7,6 @@ const alt = "Alex at the Grand Canyon";
 const frame = "bg-offwhite shadow-[0_8px_24px_rgba(38,51,42,0.15)]";
 const inline = "py-3 text-ink underline hover:text-accent";
 
-function Links() {
-  return (
-    <>
-      See what I do <Link href="/engineering" className={inline}>during the week</Link> and{" "}
-      <Link href="/weekends" className={inline}>in my free time</Link>.
-    </>
-  );
-}
-
 export function Hero() {
   return (
     <>
@@ -31,7 +22,6 @@ export function Hero() {
           </div>
         </div>
         <p className="text-[17px] leading-[1.6] text-muted">{intro}</p>
-        <p className="text-[15px] leading-[1.6] text-muted"><Links /></p>
       </section>
 
       <section className="mx-auto box-content hidden max-w-[1080px] grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-center gap-12 px-6 py-16 sm:grid">
@@ -39,7 +29,6 @@ export function Hero() {
           <p className="text-[15px] font-bold text-accent">San Francisco, CA</p>
           <h1 className="text-[56px] font-bold leading-[1.2] tracking-[-0.02em]">Alex Sanna</h1>
           <p className="text-[21px] leading-[1.65] text-muted">{intro}</p>
-          <p className="text-lg leading-[1.65] text-muted"><Links /></p>
         </div>
         <figure className={`rotate-2 px-3.5 pt-3.5 pb-2 ${frame}`}>
           <img src={photo.src} width={photo.width} height={photo.height} alt={alt} className="aspect-[6/5] h-auto w-full object-cover" />

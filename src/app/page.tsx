@@ -7,7 +7,6 @@ export default async function Home() {
   const photos = await getJson<Photo[]>("/photos");
   const projects = posts
     .filter((p) => p.feed === "engineering" && p.type === "project")
-    .sort((a, b) => a.sort_order - b.sort_order)
     .slice(0, 3);
   const latest = posts.find((p) => p.feed === "weekend");
   const workSlugs = new Set(posts.filter((p) => p.feed === "engineering").map((p) => p.slug));
