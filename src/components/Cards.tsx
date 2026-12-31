@@ -2,6 +2,7 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { attachedTo, photoUrl, type Photo, type Post } from "@/lib/api";
+import { Carousel } from "@/components/Carousel";
 
 export const day = (s: string) =>
   new Date(s.length === 10 ? `${s}T12:00:00` : `${s.replace(" ", "T")}Z`).toLocaleDateString(
@@ -31,12 +32,16 @@ export function PostCard({ post, photos }: { post: Post; photos: Photo[] }) {
       <div className="prose mt-2 max-sm:text-[17px] max-sm:[--tw-prose-body:#55604f]">
         {project ? <p>{post.summary}</p> : <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>}
       </div>
-      {shown.map((p, i) => (
-        <figure key={p.key} className={`${polaroid} ${i % 2 ? "max-sm:rotate-1" : "max-sm:-rotate-1"}`}>
-          <img src={photoUrl(p.key)} alt={p.alt} loading="lazy" className={image} />
-          {p.alt && <figcaption className={caption}>{p.alt}</figcaption>}
-        </figure>
-      ))}
+      {post.feed === "weekend" && shown.length > 0 ? (
+  <Carousel photos={shown} />
+) : (
+  shown.map((p, i) => (
+    <figure key={p.key} className={`${polaroid} ${i % 2 ? "max-sm:rotate-1" : "max-sm:-rotate-1"}`}>
+      <img src={photoUrl(p.key)} alt={p.alt} loading="lazy" className={image} />
+      {p.alt && <figcaption className={caption}>{p.alt}</figcaption>}
+    </figure>
+  ))
+)}
       {tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2 text-xs max-sm:text-[13px] max-sm:font-bold">
           {tags.map((t) => (
