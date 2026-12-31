@@ -26,11 +26,19 @@ header :focus-visible {
   outline-color: var(--color-offwhite);
 }
 
-body:has(.scrapbook) {
+/* Dotted paper */
+body:has(.scrapbook),
+.paper {
   background-image: radial-gradient(#d5dacb 1.2px, transparent 1.2px);
   background-size: 22px 22px;
 }
 
+.paper {
+  background-color: #f1f1e9;
+  border: 1px solid #dfe2d6;
+}
+
+/* Washi tape */
 .scrap { position: relative; }
 
 .scrap::before {
@@ -50,6 +58,7 @@ body:has(.scrapbook) {
 .scrap:nth-child(3n + 2)::before { background: rgb(232 180 184 / 0.55); rotate: 4deg; }
 .scrap:nth-child(3n)::before { background: rgb(160 190 165 / 0.55); rotate: -5deg; }
 
+/* Feed cards */
 .scrap > article {
   border-radius: 6px;
   background: #fffdf8;
@@ -62,6 +71,8 @@ body:has(.scrapbook) {
 .scrap:nth-child(3n) > article { rotate: -0.5deg; }
 .scrap > article:hover { rotate: 0deg; }
 
+/* Handwriting */
+.hand,
 .scrapbook figcaption,
 .scrapbook article > p:first-child {
   font-family: var(--font-hand), cursive;

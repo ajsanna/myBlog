@@ -1,5 +1,8 @@
+import { Caveat } from "next/font/google";
 import Link from "next/link";
 import { attachedTo, photoUrl, type Photo, type Post } from "@/lib/api";
+
+const hand = Caveat({ subsets: ["latin"], variable: "--font-hand" });
 
 const colors = ["bg-[#e3e8dc]", "bg-[#e4eae8]", "bg-[#eeeadf]"];
 const tilts = ["-rotate-2", "rotate-[1.5deg]", "-rotate-1", "rotate-2"];
@@ -54,20 +57,26 @@ export function DuringTheWeek({ projects, photos }: { projects: Post[]; photos: 
 
 export function FreeTime({ photos, latestTitle }: { photos: Photo[]; latestTitle?: string }) {
   return (
-    <section className="flex flex-col gap-8">
+    <section className={`${hand.variable} paper flex flex-col gap-8 rounded-3xl px-4 py-6 sm:px-8 sm:py-10`}>
       <div>
-        <h2 className={`${h2} text-[28px] text-ink sm:text-[34px]`}>In My Free Time</h2>
-        <p className="mt-2 text-lg text-muted">A few things that fill the weekends.</p>
+        <h2 className={`${h2} text-[28px] text-ink sm:text-[34px]`}>
+          <Link href="/weekends" className="inline-flex min-h-11 items-center gap-3 hover:text-accent">
+            In My Free Time <span aria-hidden="true">→</span>
+          </Link>
+        </h2>
+        <p className="mt-2 text-lg text-muted">Check out my scrapbook themed weekend adventure blog!</p>
       </div>
       <div className="grid grid-cols-2 items-center gap-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] sm:gap-7">
         {photos.map((p, i) => (
-          <figure key={p.key} className={`min-w-0 bg-offwhite px-3.5 pt-3.5 pb-2 shadow-[0_8px_24px_rgba(38,51,42,0.15)] ${tilts[i % tilts.length]}`}>
-            <img src={photoUrl(p.key)} alt={p.alt} loading="lazy" className="aspect-[6/5] w-full object-cover" />
-            <figcaption className="pt-2.5 pb-1 text-sm break-words text-muted">{p.alt}</figcaption>
-          </figure>
+          <div key={p.key} className="scrap min-w-0 pt-3">
+            <figure className={`bg-[#fffdf8] px-3.5 pt-3.5 pb-2 shadow-[0_6px_18px_rgba(38,51,42,0.16)] transition-[rotate] hover:rotate-0 ${tilts[i % tilts.length]}`}>
+              <img src={photoUrl(p.key)} alt={p.alt} loading="lazy" className="aspect-[6/5] w-full object-cover" />
+              <figcaption className="hand min-h-9 pt-2 pb-1 break-words text-muted">{p.alt}</figcaption>
+            </figure>
+          </div>
         ))}
       </div>
-      <Link href="/weekends" className="flex flex-col gap-3 rounded-[14px] bg-offwhite px-6 py-[22px] sm:flex-row sm:flex-wrap sm:justify-between">
+      <Link href="/weekends" className="flex flex-col gap-3 rounded-[14px] bg-[#fffdf8] px-6 py-[22px] shadow-[0_6px_18px_rgba(38,51,42,0.12)] sm:flex-row sm:flex-wrap sm:justify-between">
         {latestTitle && (
           <span>
             <strong>Latest post</strong> · {latestTitle}
