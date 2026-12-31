@@ -79,3 +79,10 @@ body:has(.scrapbook),
   font-size: 1.35rem;
   opacity: 1;
 }
+
+/* Scale up on laptop and desktop screens */
+@media (min-width: 1280px) {
+  html {
+    zoom: 1.2;
+  }
+}
