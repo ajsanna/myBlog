@@ -13,7 +13,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      <div className="mx-auto -mt-6 box-content flex max-w-[1080px] flex-col gap-10 px-4 pb-7 leading-[1.65] sm:mt-0 sm:gap-16 sm:px-6 sm:pb-16">
+      <div className="mx-auto box-content flex max-w-[1080px] flex-col gap-10 px-4 pt-10 pb-7 leading-[1.65] sm:gap-16 sm:px-6 sm:pt-0 sm:pb-16">
         <DuringTheWeek projects={projects} photos={photos} />
         <FreeTime photos={photos.slice(0, 4)} latestTitle={latest?.title} />
       </div>

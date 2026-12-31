@@ -12,19 +12,22 @@ export function Toolbar() {
   const path = usePathname();
   return (
     <header className="bg-toolbar text-offwhite">
-      <div className="mx-auto box-content flex max-w-[1080px] flex-wrap items-center justify-between gap-3 px-6 py-5">
-        <Link href="/" className="inline-flex min-h-11 items-center text-2xl font-bold tracking-[-0.02em] underline">
+      <div className="mx-auto flex flex-col items-center gap-3 p-4 sm:box-content sm:max-w-[1080px] sm:flex-row sm:flex-wrap sm:justify-between sm:px-6 sm:py-5">
+        <Link href="/" className="inline-flex min-h-11 items-center text-[22px] font-bold tracking-[-0.02em] underline sm:text-2xl">
           Alex Sanna
         </Link>
-        <nav className="flex flex-wrap gap-x-7">
+        <nav className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-x-7">
           {links.map(({ href, text }) => {
             const active = path.startsWith(href);
+            const state = active
+              ? "max-sm:border-offwhite max-sm:bg-offwhite max-sm:text-ink sm:border-underline"
+              : "max-sm:border-offwhite sm:border-transparent";
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`border-b-[3px] px-1 py-3 font-bold underline ${active ? "border-underline" : "border-transparent"}`}
+                className={`flex min-h-11 items-center justify-center text-center font-bold max-sm:rounded-full max-sm:border max-sm:text-sm sm:border-b-[3px] sm:px-1 sm:py-3 sm:underline ${state}`}
               >
                 {text}
               </Link>
